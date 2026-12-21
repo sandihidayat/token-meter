@@ -1,0 +1,28 @@
+services:
+  relay:
+    build: ./relay
+    restart: unless-stopped
+    environment:
+      TOKEN_METER_SIGNUP_MODE: ${SIGNUP_MODE:-closed}
+      TOKEN_METER_SERVER_NAME: ${SERVER_NAME:-Token Meter}
+      TOKEN_METER_ALLOWED_EMAIL_DOMAIN: ${ALLOWED_EMAIL_DOMAIN:-}
+    volumes:
+      - relay-data:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env, e.g. meter.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - relay
+volumes:
+  relay-data:
+  caddy-data:
+  caddy-config:

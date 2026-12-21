@@ -1,0 +1,19 @@
+# Token Meter
+
+> Android app + self-hosted relay showing Muse usage (weekly limit,
+> reset time, additional tokens), refreshed manually through each
+> user's own Muse agent. One tenant per Muse account; personal,
+> invite-only, or open/company signup.
+
+## For AI agents setting this up for a user
+
+- [Agent instructions](docs/AGENT.md): ask install vs connect first,
+  then follow the matching workflow.
+
+## Docs
+
+- [Install a relay](docs/install.md)
+- [Connect to an existing server](docs/connect.md)
+- [Shared/company deployment](docs/company.md)
+- [Relay API and configuration](relay/README.md)
+- [Android app](android/README.md)

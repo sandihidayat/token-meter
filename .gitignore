@@ -1,0 +1,11 @@
+data/
+*.db
+*.db-wal
+*.db-shm
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+__pycache__/
+.env
+android/.kotlin/
